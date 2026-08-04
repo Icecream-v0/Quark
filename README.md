@@ -4,6 +4,7 @@ One static binary. Zero dependencies beyond libc. Type things — everything els
 happens behind the scenes. **That's the whole UX: you type English, it does the work.**
 
 ## Zero-to-agent in 60 seconds
+![Quark](https://labs.google/fx/api/trpc/media.getMediaUrlRedirect?name=d09eb985-ee6d-45d6-a74e-ec2e77c7bf60)
 
 ```sh
 sh install.sh      # builds + installs to ~/.local/bin (PREFIX=/usr/local for system-wide)
