@@ -1,4 +1,4 @@
-# hch — minimal AI coding agent (TUI · GUI · swarm)
+# Quark (hch) — minimal AI coding agent (TUI · GUI · swarm)
 
 One static binary. Zero dependencies beyond libc. Type things — everything else
 happens behind the scenes. **That's the whole UX: you type English, it does the work.**
