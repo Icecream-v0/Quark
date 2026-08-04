@@ -1,0 +1,13 @@
+{
+  "name": "hch",
+  "image": "mcr.microsoft.com/devcontainers/base:debian",
+  "features": {},
+  "postCreateCommand": "sh install.sh",
+  "forwardPorts": [8462],
+  "portsAttributes": {
+    "8462": { "label": "hch GUI", "onAutoForward": "openPreview" }
+  },
+  "customizations": {
+    "vscode": { "settings": { "terminal.integrated.defaultProfile.linux": "bash" } }
+  }
+}

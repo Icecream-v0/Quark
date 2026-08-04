@@ -1,0 +1,19 @@
+name: hch CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: deps
+        run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev python3
+      - name: unit tests
+        run: make dynamic -s && ./hch --selftest
+      - name: ASAN sweep
+        run: |
+          cc -O1 -g -fsanitize=address,undefined -std=c11 -Wall -Wextra -o /tmp/hch-asan hch.c -lcurl -lpthread
+          /tmp/hch-asan --selftest
+      - name: full matrix (static binary)
+        run: bash tests/matrix.sh
+      - name: perf budget
+        run: make bench

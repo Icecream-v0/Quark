@@ -1,0 +1,9 @@
+# hch skills index — /skill get NAME looks up NAME here and fetches the .md over the web.
+# Format (one per line, whitespace-separated, '#' starts a comment):
+#   name    https://url/of/the-skill.md
+#
+# Examples — point these at your own repo, a gist, paste.rs link, any raw .md on the web:
+#   ppt-designer   https://raw.githubusercontent.com/YOURUSER/hch/main/skills/ppt-designer.md
+#   my-skill       https://gist.githubusercontent.com/YOURUSER/abc123/raw/my-skill.md
+#
+# You can skip this file entirely:  /skill get https://any.site/any-skill.md  always works.
