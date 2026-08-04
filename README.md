@@ -6,6 +6,9 @@ happens behind the scenes. **That's the whole UX: you type English, it does the 
 ## Zero-to-agent in 60 seconds
 ![Quark](https://flow-content.google/image/d09eb985-ee6d-45d6-a74e-ec2e77c7bf60?Expires=1785863294&KeyName=labs-flow-prod-cdn-key&Signature=SkJUGr7AE3OzUHqHiFPQMenjQaE)
 
+##Features
+![Quark-Featues](https://flow-content.google/image/da6cfaab-4148-42e9-b853-975ec7837cdf?Expires=1785878545&KeyName=labs-flow-prod-cdn-key&Signature=R-TMqg6Y0L9OLpxQhMP6aUMuPNA)
+
 ```sh
 sh install.sh      # builds + installs to ~/.local/bin (PREFIX=/usr/local for system-wide)
 hch                # first run asks for your API key ONCE (saved to ~/.hch/config, chmod 600)
