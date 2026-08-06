@@ -1,0 +1,45 @@
+name: "🐛 Bug Report"
+description: "Report an issue, a failing selftest, or compilation error in Quark (hch)."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug! Please fill out this form to help us locate, replicate, and resolve the issue.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Description of the Bug"
+      description: "A clear and concise description of what the bug is."
+      placeholder: "e.g. hch fails to load settings.json on dynamic builds"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "Reproduction Steps"
+      description: "How did you trigger the bug? Please provide the exact commands or prompt strings."
+      placeholder: |
+        1. Run 'hch -p openai'
+        2. Enter prompt '...'
+        3. See error output
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: "Quark/hch Version"
+      description: "Output of 'hch --version'"
+      placeholder: "e.g. v0.8.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Trace or Compiler Outputs"
+      description: "Paste compiler stderr, logs from HCH_TRACE, or self-test results here."
+      render: bash

@@ -1,0 +1,33 @@
+name: "🚀 Feature Request"
+description: "Propose a new feature, mode, command, or tool for Quark (hch)."
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have an idea to make Quark even more powerful? Tell us about it!
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What problem does this solve?"
+      description: "Is your feature request related to a problem or a bottleneck you face? Please describe."
+      placeholder: "e.g. Setting proxy variables on every CLI session is repetitive..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: "Proposed Solution"
+      description: "Describe the solution, custom CLI flags, or hch options you would like to see implemented."
+      placeholder: "e.g. Add support for HCH_PROXY=... env variables"
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternative Approaches"
+      description: "Are there any alternative workarounds or custom hook configurations currently used?"
+      placeholder: "e.g. Running a custom bash pre-tool hook to route network traffic"

@@ -1,0 +1,38 @@
+name: "💡 Custom Skill Submission"
+description: "Submit a new loadable markdown skill for the Quark community directory."
+labels: ["skill"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We love new skills! Submit your custom system instruction files to the official directory.
+
+  - type: input
+    id: skill_name
+    attributes:
+      label: "Skill Name"
+      description: "Keep it short and lowercase (e.g. c-analyzer, sql-careful, rust-expert)"
+      placeholder: "e.g. golang-idiomatic"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "What does this skill do?"
+      description: "Briefly explain the intent, targeted tasks, or rules of this system instruction."
+      placeholder: "e.g. Instructs agents to write clean, concurrent-safe Go code..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: content
+    attributes:
+      label: "Skill Markdown Content"
+      description: "Paste your modular system instructions here in clean Markdown."
+      placeholder: |
+        # Skill: Golang Idiomatic Builder
+        ...
+      render: markdown
+    validations:
+      required: true
