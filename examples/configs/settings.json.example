@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "SessionStart": "echo '[HCH] Session started at $(date)'",
+    "PreToolUse": "bash examples/hooks/pre-tool-lint.sh",
+    "PostToolUse": "bash examples/hooks/post-tool-git.sh",
+    "SessionEnd": "echo '[HCH] Session ended successfully'"
+  },
+  "permissions": {
+    "auto_approve_readonly": true,
+    "bash": {
+      "allow_globs": ["make test", "git status"]
+    }
+  }
+}

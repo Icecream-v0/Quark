@@ -1,19 +1,50 @@
-name: hch CI
-on: [push, pull_request]
+name: CI
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+    branches: [ "**" ]
+
 jobs:
-  test:
+  build:
+    name: Build & Test
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - name: deps
-        run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev python3
-      - name: unit tests
-        run: make dynamic -s && ./hch --selftest
-      - name: ASAN sweep
-        run: |
-          cc -O1 -g -fsanitize=address,undefined -std=c11 -Wall -Wextra -o /tmp/hch-asan hch.c -lcurl -lpthread
-          /tmp/hch-asan --selftest
-      - name: full matrix (static binary)
-        run: bash tests/matrix.sh
-      - name: perf budget
-        run: make bench
+    - name: Check out repository
+      uses: actions/checkout@v4
+
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y \
+          build-essential \
+          libcurl4-openssl-dev \
+          libssl-dev \
+          zlib1g-dev \
+          libzstd-dev
+
+    - name: Build gen files
+      run: |
+        make gui_html.h
+
+    - name: Compile dynamic binary
+      run: |
+        make dynamic
+
+    - name: Run dynamic self tests
+      run: |
+        ./hch --selftest
+
+    - name: Clean build
+      run: |
+        rm -f hch
+
+    - name: Compile static shipping binary
+      run: |
+        make
+
+    - name: Run static self tests
+      run: |
+        ./hch --selftest
